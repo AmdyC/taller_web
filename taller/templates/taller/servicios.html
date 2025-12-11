@@ -1,0 +1,19 @@
+{% extends 'taller/base.html' %}
+{% block content %}
+<h1 class="h3 mb-3">Servicios</h1>
+<div class="row g-3">
+  {% for s in servicios %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ s.nombre }}</h5>
+        <p class="card-text">{{ s.descripcion }}</p>
+      </div>
+      <div class="card-footer"><strong>${{ s.precio|floatformat:2 }}</strong></div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No hay servicios cargados.</p>
+  {% endfor %}
+</div>
+{% endblock %}

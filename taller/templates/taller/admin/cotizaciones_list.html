@@ -1,0 +1,24 @@
+{% extends 'taller/base.html' %}
+{% block content %}
+<h1 class="h4 mb-3">Cotizaciones</h1>
+<table class="table table-hover">
+  <thead><tr><th>#</th><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Detalle</th><th>Fecha</th><th></th></tr></thead>
+  <tbody>
+  {% for c in items %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.nombre }}</td>
+      <td>{{ c.email }}</td>
+      <td>{{ c.telefono }}</td>
+      <td class="text-wrap" style="max-width: 320px">{{ c.detalle }}</td>
+      <td>{{ c.fecha_creacion }}</td>
+      <td class="text-end">
+        <a href="{% url 'admin_cotizaciones_eliminar' c.id %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7">No hay cotizaciones.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

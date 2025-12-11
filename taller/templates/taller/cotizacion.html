@@ -1,0 +1,26 @@
+{% extends 'taller/base.html' %}
+{% block content %}
+<h1 class="h3 mb-3">Solicitud de Presupuesto</h1>
+<form method="post" class="row g-3" novalidate>
+  {% csrf_token %}
+  <div class="col-md-6">
+    <label class="form-label">Nombre</label>
+    <input name="nombre" class="form-control" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Email</label>
+    <input type="email" name="email" class="form-control" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Teléfono</label>
+    <input name="telefono" class="form-control" placeholder="xxx xxx-xxxx" required>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Detalle</label>
+    <textarea name="detalle" class="form-control" rows="4" required></textarea>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-success">Enviar solicitud</button>
+  </div>
+</form>
+{% endblock %}

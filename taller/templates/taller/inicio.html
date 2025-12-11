@@ -1,0 +1,49 @@
+{% extends 'taller/base.html' %}
+{% load static %}
+{% block content %}
+<div class="p-4 p-md-5 bg-light rounded-3 ">
+  <div class="container-fluid py-5">
+    <h1 class="display-5 fw-bold">Bienvenido al Taller Mecánico</h1>
+    <p class="col-md-8 fs-5">Mecánica integral, electricidad del automotor y mantenimiento preventivo. Calidad de servicio a precio justo.</p>
+    <a href="{% url 'cotizacion' %}" class="btn btn-primary btn-lg">Pedir Presupuesto</a>
+  </div>
+</div>
+
+<section class="mt-4">
+  <h2 class="h4 mb-3">Nuestros puntos fuertes</h2>
+  <div class="row g-3">
+
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <img class="p-3 mx-auto" src="{% static 'img/alineacion.PNG' %}" width="96" alt="alineación">
+        <div class="card-body">
+          <h5>Alineación</h5>
+          <p>Servicio preciso para extender la vida útil de tus neumáticos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <img class="p-3 mx-auto" src="{% static 'img/auto.PNG' %}" width="96" alt="auto">
+        <div class="card-body">
+          <h5>Diagnóstico</h5>
+          <p>Revisión general para prevenir fallas y mejorar el rendimiento.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <img class="p-3 mx-auto" src="{% static 'img/battery.PNG' %}" width="96" alt="batería">
+        <div class="card-body">
+          <h5>Baterías</h5>
+          <p>Cambio y control de carga para evitar sorpresas.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

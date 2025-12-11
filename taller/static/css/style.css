@@ -1,0 +1,38 @@
+
+html,
+body {
+  height: 100%;
+}
+
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+
+main {
+  flex: 1 0 auto;
+}
+
+
+footer {
+  flex-shrink: 0;
+}
+
+
+main .container {
+  max-width: 1100px;
+}
+
+
+.servicios-hero-img {
+  max-height: 220px;
+  object-fit: contain;
+}
+
+
+.servicio-icon {
+  max-height: 48px;
+  width: auto;
+}

@@ -1,0 +1,23 @@
+{% extends 'taller/base.html' %}
+{% block content %}
+<h1 class="h4 mb-3">{{ 'Nuevo Servicio' if modo == 'nuevo' else 'Editar Servicio' }}</h1>
+<form method="post" class="row g-3">
+  {% csrf_token %}
+  <div class="col-md-6">
+    <label class="form-label">Nombre</label>
+    <input name="nombre" class="form-control" value="{{ servicio.nombre|default:'' }}" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Precio</label>
+    <input name="precio" class="form-control" value="{{ servicio.precio|default:'' }}">
+  </div>
+  <div class="col-12">
+    <label class="form-label">Descripción</label>
+    <textarea name="descripcion" class="form-control" rows="4">{{ servicio.descripcion|default:'' }}</textarea>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-outline-secondary" href="{% url 'admin_servicios_list' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
